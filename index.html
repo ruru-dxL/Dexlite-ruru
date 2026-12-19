@@ -262,11 +262,13 @@
   .inf-info h2 .inf{background:linear-gradient(92deg,var(--neon),#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent}
   .inf-desc{margin:14px 0 0; color:rgba(255,255,255,.78); font-size:16px; line-height:1.68; max-width:34em}
   .inf-desc b{color:#fff}
-  /* deretan kartu APK besar yang bergerak halus kanan-kiri, tanpa glitch:
-     hanya transform translate3d (GPU) + ease-in-out alternate, jadi saat
-     berbalik arah kecepatannya melambat sampai nol lalu jalan lagi — tidak
-     ada lompatan. Jarak geser dihitung pas selebar sisa deretan (100cqw =
-     lebar jendela), jadi kartu pertama & terakhir selalu tampil utuh. */
+  /* deretan kartu APK besar dengan infinity scroll: bisa disentuh/diseret
+     (jari & mouse) ke kanan-kiri dan berputar tanpa ujung — kartu yang
+     keluar di satu sisi muncul lagi di sisi lain. Gerakannya digerakkan JS
+     hanya lewat transform translate3d (GPU), posisi dibungkus modulo selebar
+     satu set kartu, jadi tidak ada glitch/lompatan. Saat tidak disentuh
+     deretan meluncur otomatis; disentuh berhenti, dilepas lanjut mulus.
+     Tanpa JS, animasi CSS di bawah jadi cadangan gerak kanan-kiri. */
   .inf-slots-wrap{position:relative; z-index:3; margin-top:clamp(22px,3.5vw,34px)}
   .inf-slots-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
   .inf-slots-head b{font-family:Archivo,sans-serif; font-weight:900; font-style:italic; font-size:clamp(19px,2.6vw,24px); letter-spacing:-.01em}
@@ -275,17 +277,27 @@
     font-family:Archivo,sans-serif; font-weight:900; font-size:24px; color:#0b0b12;
     background:linear-gradient(135deg,var(--neon),#a78bfa); box-shadow:0 0 24px -6px rgba(0,194,232,.95);
   }
+  .inf-hint{margin:5px 0 0; font-size:13.5px; font-weight:600; line-height:1.5; color:rgba(255,255,255,.66)}
   .inf-viewport{
     container-type:inline-size; overflow:hidden; border-radius:28px;
     background:rgba(255,255,255,.045); border:1.5px solid rgba(255,255,255,.14);
     padding:16px 0;
+    /* disentuh/diseret menyamping, tapi scroll vertikal halaman tetap jalan */
+    cursor:grab; touch-action:pan-y; overscroll-behavior-x:contain;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
   }
+  .inf-viewport:focus-visible{outline:3px solid var(--neon); outline-offset:3px}
+  .inf-viewport.is-dragging{cursor:grabbing}
+  .inf-viewport.is-dragging .slot-card{border-color:rgba(125,220,255,.75)}
   .inf-track{
     list-style:none; margin:0; padding:4px 16px 12px;
     display:flex; gap:18px; width:max-content; max-width:none;
     will-change:transform; backface-visibility:hidden;
     animation:infSlide 8.5s ease-in-out infinite alternate;
   }
+  /* JS aktif: gerakan diambil alih infinity scroll (transform dari JS) */
+  .inf-viewport.js-inf .inf-track{animation:none}
   @keyframes infSlide{
     from{transform:translate3d(0,0,0)}
     to{transform:translate3d(-38%,0,0)}
@@ -369,8 +381,9 @@
   @media (prefers-reduced-motion:reduce){
     .inf-shape,.inf-visual-inner,.inf-loop .loop-flow,.inf-visual::before,.inf-status::before{animation:none !important}
     .inf-card:hover .inf-sweep{transition:none; transform:skewX(-18deg) translateX(-140%)}
-    .inf-track{animation:none !important; flex-wrap:wrap; width:auto}
-    .slot-card{flex:1 1 240px; width:auto}
+    /* tanpa gerak otomatis; deretan tetap bisa digeser manual pakai
+       sentuh/seret atau tombol panah (JS mematikan auto & momentum) */
+    .inf-track{animation:none !important}
   }
 
   /* ---------- contact / footer ---------- */
@@ -585,8 +598,14 @@
         </div>
       </div>
       <div class="inf-slots-wrap">
-        <div class="inf-slots-head"><b>Koleksi APK Mendatang</b><span aria-hidden="true">∞</span></div>
-        <div class="inf-viewport">
+        <div class="inf-slots-head">
+          <div>
+            <b>Koleksi APK Mendatang</b>
+            <p class="inf-hint">Geser / seret kartunya ke kanan &amp; kiri — berputar tanpa ujung ∞</p>
+          </div>
+          <span aria-hidden="true">∞</span>
+        </div>
+        <div class="inf-viewport" id="infViewport" tabindex="0" role="region" aria-label="Deretan slot APK mendatang. Geser atau seret ke kanan dan kiri, atau gunakan tombol panah kiri dan kanan.">
           <ul class="inf-slots inf-track">
             <li class="slot-card">
               <span class="slot-top">
@@ -712,6 +731,186 @@
       infCard.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100) + "%");
       infCard.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100) + "%");
     });
+  }
+
+  /* ---------- Infinite Card: infinity scroll yang bisa disentuh ----------
+     Deretan slot APK digandakan jadi beberapa set identik, lalu posisi
+     digeser hanya lewat transform translate3d (GPU) dan dibungkus modulo
+     selebar satu set. Karena pola kartunya berulang persis setiap satu
+     set, kartu yang keluar di satu sisi muncul lagi di sisi lain tanpa
+     ujung, tanpa glitch/lompatan. Tidak disentuh: meluncur otomatis.
+     Disentuh/diseret (jari atau mouse): berhenti mengikuti jari, dilepas
+     meluncur dengan momentum lalu kembali mulus ke kecepatan otomatis. */
+  var viewport = document.getElementById("infViewport");
+  var track = viewport ? viewport.querySelector(".inf-track") : null;
+  if (viewport && track && track.children.length) {
+    var originals = Array.prototype.slice.call(track.children);
+    var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var AUTO_SPEED = -48; /* px/detik, meluncur pelan ke kiri */
+    var setWidth = 0, offset = 0, velocity = 0;
+    var dragging = false, dragPointerId = null;
+    var lastX = 0, lastMoveT = 0, dragVelocity = 0;
+    var rafId = null, lastFrameT = 0, inView = true;
+
+    function autoSpeed(){ return reduceMq.matches ? 0 : AUTO_SPEED; }
+    function normalize(){
+      if (!setWidth) return;
+      offset = offset % setWidth;
+      if (offset > 0) offset -= setWidth; /* selalu di (-setWidth, 0] */
+    }
+    function render(){
+      track.style.transform = "translate3d(" + offset.toFixed(2) + "px,0,0)";
+    }
+    function build(){
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      var cardW = originals[0].getBoundingClientRect().width;
+      var newSetWidth = (cardW + gap) * originals.length;
+      if (!newSetWidth) return;
+      /* cukup banyak set supaya jendela selalu penuh, bahkan saat
+         posisi digeser sejauh satu set penuh ke kiri */
+      var sets = Math.max(2, Math.ceil((viewport.clientWidth + newSetWidth) / newSetWidth) + 1);
+      var old = track.querySelectorAll(".slot-clone");
+      for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+      for (var s = 1; s < sets; s++) {
+        for (var j = 0; j < originals.length; j++) {
+          var clone = originals[j].cloneNode(true);
+          clone.classList.add("slot-clone");
+          clone.setAttribute("aria-hidden", "true");
+          track.appendChild(clone);
+        }
+      }
+      setWidth = newSetWidth;
+      normalize();
+      render();
+    }
+
+    function frame(now){
+      rafId = null;
+      if (!inView) return;
+      var dt = Math.min(now - lastFrameT, 50);
+      lastFrameT = now;
+      if (!dragging && dt > 0) {
+        /* kecepatan mendekati kecepatan otomatis secara eksponensial:
+           dari diam (habis disentuh) atau dari momentum lemparan,
+           sama-sama menyambung mulus tanpa hentakan */
+        var target = autoSpeed();
+        velocity += (target - velocity) * (1 - Math.exp(-dt / 650));
+        if (Math.abs(velocity - target) < 0.05) velocity = target;
+        offset += velocity * dt / 1000;
+        normalize();
+        render();
+      }
+      if (dragging || velocity !== 0 || autoSpeed() !== 0) {
+        rafId = window.requestAnimationFrame(frame);
+      }
+    }
+    function startLoop(){
+      if (rafId === null && inView) {
+        lastFrameT = performance.now();
+        rafId = window.requestAnimationFrame(frame);
+      }
+    }
+
+    /* mulai dari posisi animasi CSS cadangan supaya tidak ada lompatan */
+    try {
+      var m = new DOMMatrixReadOnly(window.getComputedStyle(track).transform);
+      if (isFinite(m.m41)) offset = m.m41;
+    } catch (err) { /* biarkan offset 0 */ }
+    build();
+    viewport.classList.add("js-inf");
+    render();
+    startLoop();
+
+    /* --- sentuh / seret --- */
+    viewport.addEventListener("pointerdown", function(e){
+      if (dragging || (e.pointerType === "mouse" && e.button !== 0)) return;
+      dragging = true;
+      dragPointerId = e.pointerId;
+      lastX = e.clientX;
+      lastMoveT = performance.now();
+      dragVelocity = 0;
+      velocity = 0; /* disentuh = berhenti */
+      viewport.classList.add("is-dragging");
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    viewport.addEventListener("pointermove", function(e){
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      var now = performance.now();
+      var dx = e.clientX - lastX;
+      if (dx !== 0) {
+        offset += dx; /* mengikuti jari/mouse persis, dua arah */
+        normalize();
+        render();
+        var dt = now - lastMoveT;
+        if (dt > 0) {
+          var inst = dx / (dt / 1000);
+          dragVelocity = dragVelocity * 0.7 + inst * 0.3;
+        }
+        lastX = e.clientX;
+        lastMoveT = now;
+      }
+    });
+    function endDrag(e, cancelled){
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      dragging = false;
+      dragPointerId = null;
+      viewport.classList.remove("is-dragging");
+      var stale = performance.now() - lastMoveT > 90;
+      velocity = (cancelled || stale || reduceMq.matches)
+        ? 0
+        : Math.max(-1400, Math.min(1400, dragVelocity));
+      startLoop(); /* lanjut mulus: momentum -> kecepatan otomatis */
+    }
+    viewport.addEventListener("pointerup", function(e){ endDrag(e, false); });
+    viewport.addEventListener("pointercancel", function(e){ endDrag(e, true); });
+    viewport.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    viewport.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+    /* --- keyboard: panah kiri/kanan --- */
+    viewport.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var dir = e.key === "ArrowLeft" ? -1 : 1;
+      if (reduceMq.matches) {
+        offset += dir * 280;
+        normalize();
+        render();
+      } else {
+        velocity = Math.max(-1400, Math.min(1400, velocity + dir * 420));
+        startLoop();
+      }
+    });
+
+    /* --- hemat baterai: berhenti saat di luar layar --- */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if (inView) {
+          startLoop();
+        } else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }).observe(viewport);
+    }
+
+    /* --- ukuran berubah (putar HP / resize): hitung ulang set kartu --- */
+    if ("ResizeObserver" in window) {
+      var firstResize = true;
+      new ResizeObserver(function(){
+        if (firstResize) { firstResize = false; return; }
+        build();
+      }).observe(viewport);
+    } else {
+      window.addEventListener("resize", build);
+    }
+
+    function onReduceChange(){
+      if (reduceMq.matches) velocity = 0;
+      else startLoop();
+    }
+    if (reduceMq.addEventListener) reduceMq.addEventListener("change", onReduceChange);
+    else if (reduceMq.addListener) reduceMq.addListener(onReduceChange);
   }
 
 })();
