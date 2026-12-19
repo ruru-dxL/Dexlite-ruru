@@ -194,22 +194,17 @@
     .chips li{font-size:14px; padding:9px 13px; line-height:1.4}
     .mascot{width:min(330px,88vw)}
     .mascot figcaption{max-width:calc(100% - 12px); text-align:center; font-size:13.5px; line-height:1.4; padding:9px 16px}
-    section{padding:42px 0 6px}
     section[id]{scroll-margin-top:78px}
     .sec-tag{font-size:13px; padding:7px 13px}
     h2{font-size:clamp(29px,8.6vw,40px); overflow-wrap:break-word}
-    .sec-head{margin-bottom:22px}
     .sec-head p{font-size:16px; line-height:1.68}
-    .grid{gap:14px}
-    .card{padding:21px; min-width:0; overflow-wrap:break-word}
+    /* kartu: bentuk, bayangan, jarak & susunan seperti versi sebelumnya */
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{min-width:0; overflow-wrap:break-word}
     .card h3{font-size:19px; line-height:1.3}
     .card p{font-size:15px; line-height:1.68}
-    .lvl{font-size:13px; padding:7px 12px; line-height:1.4}
-    .about-card{padding:23px; gap:18px}
-    .about-card p{font-size:16px; line-height:1.72}
-    .apk-soon{padding:23px; gap:16px}
-    .apk-soon .ico{width:58px; height:58px; border-radius:18px}
-    .apk-soon h3{font-size:25px}
+    .lvl{font-size:13px; padding:6px 12px; line-height:1.4}
+    .about-card p{line-height:1.72}
     .apk-soon p{font-size:15.5px; line-height:1.68}
     .apk-status{font-size:13.5px; padding:10px 15px}
     .contact-card .row{gap:10px}
@@ -226,12 +221,11 @@
     nav{flex:none}
     nav .btn{min-height:46px; padding:11px 15px; font-size:14.5px; white-space:nowrap}
   }
-  @media (max-width:640px){
+  @media (max-width:560px){
     .grid{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:400px){
     .wrap{width:calc(100% - 28px)}
-    .card,.about-card,.apk-soon{padding:20px}
     .about-card img{width:100px; height:100px; border-radius:22px}
     .contact-card .row .btn{flex-basis:100%}
   }
