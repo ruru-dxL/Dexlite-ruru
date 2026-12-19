@@ -146,6 +146,31 @@
   .lvl{display:inline-block; margin-top:14px; font-size:12.5px; font-weight:800; padding:5px 11px; border-radius:999px; background:var(--bg); border:1.5px solid var(--line); color:var(--ink2)}
   .lvl.hot{background:var(--neon-soft); border-color:#b8e8f6; color:#036b86}
 
+  /* ---------- apk placeholder ---------- */
+  .apk-soon{
+    margin-top:16px; background:linear-gradient(135deg,#ffffff 0%,var(--neon-soft) 58%,var(--violet-soft) 100%);
+    border:2px dashed var(--line2); border-radius:var(--radius); padding:clamp(22px,4vw,32px);
+    display:grid; grid-template-columns:auto 1fr auto; gap:22px; align-items:center;
+  }
+  .apk-soon .ico{
+    width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
+    background:var(--ink); box-shadow:0 14px 28px -14px rgba(19,19,24,.6), 0 0 22px -8px rgba(0,194,232,.9);
+  }
+  .apk-soon .ico svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .apk-soon h3{font-family:Archivo,sans-serif; font-weight:900; font-style:italic; font-size:clamp(22px,3.4vw,28px); letter-spacing:-.02em; margin:0 0 7px}
+  .apk-soon p{margin:0; color:var(--ink2); font-size:15px; line-height:1.65; max-width:42em}
+  .apk-soon p b{color:var(--ink)}
+  .apk-status{
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+    background:#fff; border:1.5px solid #b8e8f6; color:#036b86;
+    font-size:13px; font-weight:800; padding:9px 15px; border-radius:999px;
+  }
+  .apk-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+  @media (max-width:640px){
+    .apk-soon{grid-template-columns:1fr; gap:16px}
+    .apk-status{justify-self:start}
+  }
+
   /* ---------- contact / footer ---------- */
   .contact-card{display:flex; flex-direction:column; gap:6px}
   .contact-card .row{margin-top:auto; padding-top:16px; display:flex; gap:10px; flex-wrap:wrap}
@@ -361,6 +386,15 @@
         <p>Membangun fitur dan prototipe dengan bantuan AI tools — cara belajarku yang paling seru sejauh ini.</p>
         <span class="lvl">Terus dikembangkan</span>
       </article>
+    </div>
+
+    <div class="apk-soon">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 7v6m0 0 2.5-2.5M12 13 9.5 10.5M11 18.5h2"/></svg></div>
+      <div>
+        <h3>APK Buatan ruru</h3>
+        <p><b>Belum ada APK yang dirilis.</b> Tempat ini disiapkan khusus buat APK buatan ruru — nanti kalau sudah ada, APK-nya akan tampil di sini dan bisa diunduh langsung lewat website ini. Portofolio ini sendiri tetap hanya bisa dibuka lewat website.</p>
+      </div>
+      <span class="apk-status">Segera hadir</span>
     </div>
   </section>
 
@@ -749,11 +783,11 @@
     if (has("gpt","chatgpt","ai beneran","bukan ai","robot","asisten lokal"))
       return "Jujur ya: aku asisten lokal bawaan website Dexlite, bukan GPT. 🦊\n\nAku jalan langsung di browser-mu — gratis, tanpa daftar, tanpa API key. Tugasku bantu jawab soal ruru, website ini, skill, karya, dan kontak. Di luar itu aku belum bisa, tapi yang penting-penting soal Dexlite aku hafal!";
     if (has("unduh","download","instal","install","apk","pasang aplikasi"))
-      return "Portofolio Dexlite>∞<ruru ini tidak bisa diunduh — tidak ada aplikasi atau APK-nya. 🦊\n\nPortofolionya hanya bisa dibuka lewat website ini, langsung dari browser HP atau komputermu. Simpan saja alamat websitenya biar gampang balik lagi!";
+      return "Portofolio Dexlite>∞<ruru ini tidak bisa diunduh — portofolionya hanya bisa dibuka lewat website ini, langsung dari browser HP atau komputermu. 🦊\n\nBuat APK buatan ruru, tempatnya sudah disiapkan di bagian Karya, tapi statusnya masih segera hadir — belum ada APK yang dirilis. Nanti kalau sudah ada, APK-nya bisa diunduh langsung dari situ!";
     if (has("skill","bisa apa","kemampuan","belajar","teknologi","ngoding","coding"))
       return "Skill yang lagi diasah ruru:\n\n• HTML, CSS & JavaScript\n• UI/UX mobile-first\n• AI tools (Emergent, Claude, Gemini)\n• Git & GitHub Pages\n• Firebase (login & database)\n• PWA & web app\n\nDetailnya ada di bagian Skill di halaman ini ya!";
     if (has("karya","proyek","project","portofolio","portfolio","dibuat","bangun"))
-      return "Karya yang lagi dikembangkan ruru:\n\n• Website Pribadi Dexlite — yang lagi kamu buka ini ✦\n• Eksperimen UI mobile\n• Proyek-proyek bareng AI tools\n\nSemuanya tempat belajar sambil berkarya. Lihat bagian Karya & Proyek buat detailnya!";
+      return "Karya yang lagi dikembangkan ruru:\n\n• Website Pribadi Dexlite — yang lagi kamu buka ini ✦\n• Eksperimen UI mobile\n• Proyek-proyek bareng AI tools\n• APK buatan ruru — segera hadir, belum ada yang dirilis\n\nSemuanya tempat belajar sambil berkarya. Lihat bagian Karya & Proyek buat detailnya!";
     if (has("kontak","hubungi","github","email","sosmed","media sosial","instagram","wa","whatsapp"))
       return "Cara nyapa ruru sekarang lewat GitHub: github.com/ruru-dxL 🐙\n\nEmail dan media sosial resmi Dexlite lagi disiapkan, nanti muncul di bagian Kontak. Sabar ya!";
     if (has("fox","rubah","maskot","ikon","logo","kucing","serigala"))
