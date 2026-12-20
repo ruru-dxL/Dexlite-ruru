@@ -1,4 +1,4 @@
-const CACHE = "dexlite-v12";
+const CACHE = "dexlite-v13";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
