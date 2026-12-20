@@ -464,6 +464,45 @@
   .tiktok-handle:hover{text-decoration:underline}
   .btn-tiktok{background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:3px 3px 0 #25f4ee, -3px -3px 0 #fe2c55}
   .btn-tiktok:hover{box-shadow:4px 4px 0 #25f4ee, -4px -4px 0 #fe2c55}
+
+  /* ---------- donasi DANA ---------- */
+  .donate-card{
+    background:linear-gradient(145deg,#ffffff 0%,#e8f5fe 58%,var(--violet-soft) 100%);
+    border:1.5px solid #bcdff8; border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:clamp(24px,4vw,40px);
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(24px,5vw,52px); align-items:center;
+  }
+  .donate-card .ico{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;
+    background:#108ee9; border:1.5px solid #0b6cb8; box-shadow:0 12px 24px -12px rgba(16,142,233,.8);
+  }
+  .donate-card .ico svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .donate-card h3{font-family:Archivo,sans-serif; font-weight:900; font-style:italic; font-size:clamp(24px,3.6vw,32px); letter-spacing:-.02em; margin:0 0 10px}
+  .donate-card p{margin:0; color:var(--ink2); font-size:16px; line-height:1.68; max-width:36em}
+  .donate-card p b{color:var(--ink)}
+  .dana-num{
+    display:block; margin-top:18px; font-family:Archivo,sans-serif; font-weight:900;
+    font-size:clamp(26px,4.6vw,38px); letter-spacing:.01em; color:#0b6cb8; overflow-wrap:anywhere;
+  }
+  .dana-num small{display:block; font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+  .donate-note{margin-top:14px !important; font-size:14.5px !important; color:var(--muted) !important}
+  .donate-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .btn-dana{background:#108ee9; color:#fff; border-color:#0b6cb8; box-shadow:0 12px 26px -12px rgba(16,142,233,.85)}
+  .btn-dana:hover{box-shadow:0 14px 30px -12px rgba(16,142,233,.9), 0 0 22px -8px rgba(16,142,233,.9)}
+  .qr-frame{margin:0; text-align:center}
+  .qr-frame .qr-box{
+    background:#fff; border:2px solid var(--ink); border-radius:24px; padding:18px;
+    box-shadow:0 20px 38px -20px rgba(19,19,24,.45), 0 0 24px -10px rgba(16,142,233,.8);
+  }
+  .qr-frame img{width:min(248px,68vw); height:auto; aspect-ratio:1; image-rendering:pixelated}
+  .qr-frame figcaption{margin-top:13px; font-size:14px; font-weight:800; color:var(--ink2); line-height:1.5}
+  .qr-frame figcaption span{display:block; font-weight:600; color:var(--muted); font-size:13.5px}
+  @media (max-width:760px){
+    .donate-card{grid-template-columns:minmax(0,1fr); gap:26px; padding:24px 20px}
+    .donate-card p{font-size:15.5px}
+    .qr-frame{justify-self:center}
+    .donate-actions .btn{flex:1 1 auto; min-height:56px; font-size:16px}
+  }
   footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px}
   .foot{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
   .foot .brand b{font-size:16px}
@@ -538,6 +577,7 @@
       <a href="#skill">Skill</a>
       <a href="#karya">Karya</a>
       <a href="#kontak">Kontak</a>
+      <a href="#donasi">Donasi</a>
       <a class="btn btn-dark btn-sm" href="#karya">Lihat Karya</a>
     </nav>
   </div>
@@ -781,6 +821,33 @@
       </article>
     </div>
   </section>
+
+  <!-- DONASI -->
+  <section id="donasi" class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-tag">Donasi</span>
+      <h2>Traktir ruru, yuk</h2>
+      <p>Kalau karyaku ngebantu, boleh traktir lewat DANA. Berapa pun itu, makasih banyak ya 🦊</p>
+    </div>
+    <article class="donate-card">
+      <div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 4 9.9C4 7.2 6 5 8.5 5c1.5 0 2.9.8 3.5 2 .6-1.2 2-2 3.5-2C18 5 20 7.2 20 9.9c0 5.7-8 10.6-8 10.6z"/></svg></div>
+        <h3>Donasi lewat DANA</h3>
+        <p>Scan QR ini buat lihat nomor DANA-ku, atau salin nomornya langsung, terus kirim lewat aplikasi DANA.</p>
+        <span class="dana-num"><small>Nomor DANA</small>0896-3061-6298</span>
+        <p class="donate-note">Catatan jujur: ini <b>QR nomor DANA</b>, bukan QRIS — jadi scan-nya nunjukin nomornya, bukan langsung bayar. Habis itu tinggal kirim manual ke nomor itu di aplikasi DANA.</p>
+        <div class="donate-actions">
+          <button class="btn btn-dana" type="button" id="copyDana">Salin Nomor DANA</button>
+        </div>
+      </div>
+      <figure class="qr-frame">
+        <div class="qr-box">
+          <img src="data:image/png;base64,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" width="870" height="870" alt="QR berisi teks DANA 089630616298 — scan untuk melihat nomor DANA ruru" />
+        </div>
+        <figcaption>Scan buat lihat nomor DANA-ku<span>DANA 0896-3061-6298 • bukan QRIS</span></figcaption>
+      </figure>
+    </article>
+  </section>
 </main>
 
 <footer>
@@ -825,6 +892,7 @@
   bindCopy("copyGh", "ruru-dxL", "Salin Username");
   bindCopy("copyEmail", "dexliteruru@gmail.com", "Salin Email");
   bindCopy("copyTiktok", "@rurudexlite", "Salin Username");
+  bindCopy("copyDana", "089630616298", "Salin Nomor DANA");
 
   /* infinite card: kilau mengikuti kursor (desktop saja).
      Tanpa tilt/transform di kartu utama supaya gerakan kanan-kiri
