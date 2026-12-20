@@ -446,13 +446,32 @@
     overflow-wrap:anywhere; text-decoration:none;
   }
   .email-addr:hover{text-decoration:underline}
-  .contact-grid{grid-template-columns:repeat(2,1fr)}
-  @media (max-width:560px){ .contact-grid{grid-template-columns:minmax(0,1fr)} }
+  .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){
+    .contact-grid{grid-template-columns:minmax(0,1fr)}
+    .contact-card .row .btn{flex:1 1 140px; min-height:54px; font-size:15.5px}
+  }
+  .contact-card{min-width:0}
+  .contact-card.wa-card{border-color:#9fd8b8; background:linear-gradient(160deg,#fff 55%,#e7f7ee)}
+  .contact-card.wa-card .ico{background:linear-gradient(140deg,#d9f5e5,#b8eccf); border-color:#9fd8b8}
   .wa-num{
-    display:block; margin-top:10px; font-weight:800; font-size:16.5px; color:#0a7a43;
-    letter-spacing:.01em; text-decoration:none; white-space:nowrap;
+    display:block; margin-top:10px; font-weight:800; font-size:18px; color:#0a7a43;
+    letter-spacing:.01em; text-decoration:none; overflow-wrap:anywhere;
   }
   .wa-num:hover{text-decoration:underline}
+  .btn-wa{background:#128c4a; color:#fff; border-color:#0a6b36}
+  .btn-wa:hover{box-shadow:0 12px 26px -12px rgba(18,140,74,.75)}
+  .contact-card.tiktok-card{border-color:#c9c9d4; background:linear-gradient(160deg,#fff 52%,#fdf0f3)}
+  .contact-card.tiktok-card .ico{background:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 #25f4ee, -3px -3px 0 #fe2c55}
+  .contact-card.tiktok-card .ico svg{stroke:#fff}
+  .tiktok-handle{
+    display:block; margin-top:10px; font-weight:800; font-size:18px; color:var(--ink);
+    letter-spacing:.01em; text-decoration:none; overflow-wrap:anywhere;
+  }
+  .tiktok-handle:hover{text-decoration:underline}
+  .btn-tiktok{background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:3px 3px 0 #25f4ee, -3px -3px 0 #fe2c55}
+  .btn-tiktok:hover{box-shadow:4px 4px 0 #25f4ee, -4px -4px 0 #fe2c55}
   footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px}
   .foot{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
   .foot .brand b{font-size:16px}
@@ -734,9 +753,42 @@
     <div class="sec-head">
       <span class="sec-tag">Kontak</span>
       <h2>Mau nyapa atau kolaborasi?</h2>
-      <p>Pintu Dexlite selalu terbuka. Sapaan resmi lewat email <b>dexliteruru@gmail.com</b>, ngobrol cepat lewat <b>WhatsApp</b> — atau lihat karyaku di GitHub.</p>
+      <p>Pintu Dexlite selalu terbuka. Sapaan resmi lewat email <b>dexliteruru@gmail.com</b>, ngobrol cepat lewat <b>WhatsApp</b>, follow <b>TikTok @rurudexlite</b> — atau lihat karyaku di GitHub.</p>
     </div>
     <div class="grid contact-grid">
+      <article class="card contact-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+        <h3>Email Resmi</h3>
+        <p>Sapaan &amp; urusan resmi Dexlite&gt;∞&lt;ruru lewat sini ya:
+          <a class="email-addr" href="mailto:dexliteruru@gmail.com?subject=Halo%20Dexlite">dexliteruru@gmail.com</a>
+        </p>
+        <div class="row">
+          <a class="btn btn-neon btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dexliteruru@gmail.com&amp;su=Halo%20Dexlite" target="_blank" rel="noopener">Kirim Email</a>
+          <button class="btn btn-light btn-sm" type="button" id="copyEmail">Salin Email</button>
+        </div>
+      </article>
+      <article class="card contact-card wa-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.7c.6 1.1 1.5 2 2.7 2.6l.7-.6c.2-.1.4-.2.6-.1l1.9.8c.5.2.5.4.5.6v.6c0 .3-.2.7-.7.8-3.9.9-8.6-3.6-7.9-7.9z"/></svg></div>
+        <h3>WhatsApp</h3>
+        <p>Mau nyapa atau tanya-tanya cepat? Chat WhatsApp aja:
+          <a class="wa-num" href="https://wa.me/6289630616298" target="_blank" rel="noopener">+62 896-3061-6298</a>
+        </p>
+        <div class="row">
+          <a class="btn btn-wa btn-sm" href="https://wa.me/6289630616298" target="_blank" rel="noopener">Chat WhatsApp</a>
+          <button class="btn btn-light btn-sm" type="button" id="copyWa">Salin Nomor</button>
+        </div>
+      </article>
+      <article class="card contact-card tiktok-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+        <h3>TikTok</h3>
+        <p>Follow buat lihat karya dan update Dexlite&gt;∞&lt;ruru:
+          <a class="tiktok-handle" href="https://www.tiktok.com/@rurudexlite" target="_blank" rel="noopener">@rurudexlite</a>
+        </p>
+        <div class="row">
+          <a class="btn btn-tiktok btn-sm" href="https://www.tiktok.com/@rurudexlite" target="_blank" rel="noopener">Follow TikTok</a>
+          <button class="btn btn-light btn-sm" type="button" id="copyTiktok">Salin Username</button>
+        </div>
+      </article>
       <article class="card contact-card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-5.5-2.5M15 21v-3.3c0-.9.3-1.5.8-2C19.5 15.3 21 12.6 21 9.7c0-1.6-.6-3-1.5-4 .2-.4.7-2-.1-4.1 0 0-1.3-.4-4.1 1.5a13.6 13.6 0 0 0-7 0C5.6.9 4.3 1.3 4.3 1.3 3.5 3.4 4 5 4.2 5.4 3.3 6.4 2.8 7.8 2.8 9.4c0 2.9 1.5 5.6 5.2 6.9-.5.5-.8 1.1-.8 2V21"/></svg></div>
         <h3>GitHub</h3>
@@ -745,34 +797,6 @@
           <a class="btn btn-dark btn-sm" href="https://github.com/ruru-dxL" target="_blank" rel="noopener">Buka GitHub</a>
           <button class="btn btn-light btn-sm" type="button" id="copyGh">Salin Username</button>
         </div>
-      </article>
-      <article class="card contact-card">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
-        <h3>Email Resmi</h3>
-        <p>Sapaan &amp; urusan resmi Dexlite&gt;∞&lt;ruru lewat sini ya:
-          <a class="email-addr" href="mailto:dexliteruru@gmail.com">dexliteruru@gmail.com</a>
-        </p>
-        <div class="row">
-          <a class="btn btn-neon btn-sm" href="mailto:dexliteruru@gmail.com">Kirim Email</a>
-          <button class="btn btn-light btn-sm" type="button" id="copyEmail">Salin Email</button>
-        </div>
-      </article>
-      <article class="card contact-card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.7c.6 1.1 1.5 2 2.7 2.6l.7-.6c.2-.1.4-.2.6-.1l1.9.8c.5.2.5.4.5.6v.6c0 .3-.2.7-.7.8-3.9.9-8.6-3.6-7.9-7.9z"/></svg></div>
-        <h3>WhatsApp</h3>
-        <p>Mau nyapa atau tanya-tanya cepat? Chat WhatsApp aja:
-          <a class="wa-num" href="https://wa.me/6289630616298" target="_blank" rel="noopener">+62 896-3061-6298</a>
-        </p>
-        <div class="row">
-          <a class="btn btn-dark btn-sm" href="https://wa.me/6289630616298" target="_blank" rel="noopener">Chat WhatsApp</a>
-          <button class="btn btn-light btn-sm" type="button" id="copyWa">Salin Nomor</button>
-        </div>
-      </article>
-      <article class="card contact-card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
-        <h3>Media Sosial</h3>
-        <p>Akun media sosial Dexlite juga lagi disiapkan. Pantau terus ya.</p>
-        <div class="row"><span class="lvl">Segera ditambah</span></div>
       </article>
     </div>
   </section>
@@ -793,32 +817,34 @@
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* copy github username */
-  var copyBtn = document.getElementById("copyGh");
-  copyBtn.addEventListener("click", function(){
-    var done = function(){ copyBtn.textContent = "Tersalin ✓"; setTimeout(function(){ copyBtn.textContent = "Salin Username"; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText("ruru-dxL").then(done).catch(done);
-    } else { done(); }
-  });
-
-  /* copy official email */
-  var copyEmailBtn = document.getElementById("copyEmail");
-  if (copyEmailBtn) copyEmailBtn.addEventListener("click", function(){
-    var done = function(){ copyEmailBtn.textContent = "Tersalin ✓"; setTimeout(function(){ copyEmailBtn.textContent = "Salin Email"; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText("dexliteruru@gmail.com").then(done).catch(done);
-    } else { done(); }
-  });
-
-  /* copy whatsapp number */
-  var copyWaBtn = document.getElementById("copyWa");
-  if (copyWaBtn) copyWaBtn.addEventListener("click", function(){
-    var done = function(){ copyWaBtn.textContent = "Tersalin ✓"; setTimeout(function(){ copyWaBtn.textContent = "Salin Nomor"; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText("+6289630616298").then(done).catch(done);
-    } else { done(); }
-  });
+  /* salin teks dengan cadangan untuk browser/iframe yang memblokir clipboard */
+  function bindCopy(id, text, label){
+    var btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var done = function(ok){
+        btn.textContent = ok ? "Tersalin \u2713" : text;
+        setTimeout(function(){ btn.textContent = label; }, ok ? 1800 : 3200);
+      };
+      var fallback = function(){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly","");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta); done(!!ok);
+        } catch (e) { done(false); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(fallback);
+      } else { fallback(); }
+    });
+  }
+  bindCopy("copyGh", "ruru-dxL", "Salin Username");
+  bindCopy("copyEmail", "dexliteruru@gmail.com", "Salin Email");
+  bindCopy("copyWa", "+6289630616298", "Salin Nomor");
+  bindCopy("copyTiktok", "@rurudexlite", "Salin Username");
 
   /* infinite card: kilau mengikuti kursor (desktop saja).
      Tanpa tilt/transform di kartu utama supaya gerakan kanan-kiri
@@ -1033,6 +1059,6 @@
 
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
